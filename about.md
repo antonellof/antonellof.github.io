@@ -6,9 +6,7 @@ permalink: /about/
 
 I'm an AI Cloud Engineer and Architect interested mostly in HPC, LLM inference, Agentic AI and Cloud.
 
-My open-source projects include [Cognitora inference](https://github.com/antonellof/cognitora-inference) (KV-aware orchestration above vLLM, SGLang, TensorRT-LLM and llama.cpp, on bare metal, Kubernetes or cloud), [Frink](https://github.com/antonellof/frink) (a pure-Rust GGUF engine, checked against llama.cpp on 100 architectures), [GPUlayer](https://www.gpulayer.dev/) (runs PyTorch workloads on any GPU you can reach, from a laptop to cloud VMs created per job), and the research repo [LASA](https://github.com/antonellof/lineage-attack-surface-analyzer) (jailbreak transfer from base models to fine-tunes). On the HPC side I build scientific codes from source with Spack across GCC, AMD AOCC/AOCL and Intel oneAPI/MKL, check the node with STREAM and HPL, and run them with MPI. [puglia-wind](https://github.com/antonellof/puglia-wind) models the wind over Puglia's ridges with OpenFOAM 2506, built from source with both GCC and AOCC and checked against a reference run (the wind fields agree within 0.002 m/s RMS). Write-up: *[Can a CFD model find the wind farms?](/2026/wind-over-the-monti-dauni-openfoam/)*
-
-This blog is where I write about HPC, cloud architecture, inference, GPUs, distributed systems and engineering leadership.
+My open-source projects include [Cognitora inference](https://github.com/antonellof/cognitora-inference) (KV-aware orchestration above vLLM, SGLang, TensorRT-LLM and llama.cpp, on bare metal, Kubernetes or cloud), [Frink](https://github.com/antonellof/frink) (a pure-Rust GGUF engine, checked against llama.cpp on 100 architectures), [GPUlayer](https://www.gpulayer.dev/) (runs PyTorch workloads on any GPU you can reach, from a laptop to cloud VMs created per job), and the research repo [LASA](https://github.com/antonellof/lineage-attack-surface-analyzer) (jailbreak transfer from base models to fine-tunes).
 
 🕹️ Learned to code on a Commodore, and I've basically been hitting RUN ever since.
 
