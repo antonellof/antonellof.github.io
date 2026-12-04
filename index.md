@@ -8,7 +8,7 @@ I'm Antonello Fratepietro. I build open-source systems that run large language m
 
 My open-source projects include [Cognitora inference](https://github.com/antonellof/cognitora-inference) (KV-aware LLM orchestration above vLLM, SGLang, TensorRT-LLM and llama.cpp), [Frink](https://github.com/antonellof/frink) (a pure-Rust GGUF engine), [GGUFC](https://github.com/antonellof/ggufc) (compiles a GGUF model to C99 that boots as an arm64 kernel), [GPUlayer](https://www.gpulayer.dev/) (PyTorch on any GPU you can reach), [Saetta](https://github.com/antonellof/saetta) (local coding models on Apple Silicon, in C and hand-written Metal), [MARS](https://github.com/antonellof/MARS) (GPU-resident memory for real-time embodied AI) and [PeerClaw](https://github.com/antonellof/peerclaw) (a peer-to-peer AI agent network in one static binary).
 
-🐛 There are only two hard things in computer science, and I've shipped bugs in both.
+🕹️ Learned to code on a Commodore, and I still believe `JMP $FCE2` fixes most problems.
 
 ---
 

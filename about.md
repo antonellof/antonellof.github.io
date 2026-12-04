@@ -8,7 +8,7 @@ I'm Antonello Fratepietro. I build open-source systems that run large language m
 
 The code is on [GitHub](https://github.com/antonellof). There are engines that run a model on one machine ([Frink](https://github.com/antonellof/frink), [Saetta](https://github.com/antonellof/saetta), [GGUFC](https://github.com/antonellof/ggufc)), layers that schedule and serve models across many ([Cognitora inference](https://github.com/antonellof/cognitora-inference), [GPUlayer](https://www.gpulayer.dev/), [PeerClaw](https://github.com/antonellof/peerclaw)), and the memory and tools around them ([MARS](https://github.com/antonellof/MARS), [gitgui](https://github.com/antonellof/gitgui)). Where I've written about a project, the post is linked under it.
 
-🐛 There are only two hard things in computer science, and I've shipped bugs in both.
+🕹️ Learned to code on a Commodore, and I still believe `JMP $FCE2` fixes most problems.
 
 **Website:** [fratepietro.com](https://www.fratepietro.com) · [antonello.dev](https://www.antonello.dev) · **GitHub:** [@antonellof](https://github.com/antonellof) · **X.com:** [☁️ Hack the Cloud](https://x.com/hack_the_cloud)
 
