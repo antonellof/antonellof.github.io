@@ -20,6 +20,22 @@ So I asked: what if all of that happened once, on the build machine, and what sh
 
 That became [GGUFC](https://github.com/antonellof/ggufc). You give it a GGUF file and a short description of the target CPU, and it writes a C99 project that runs that one model on that one CPU.
 
+## What it's for
+
+Think of any device that needs a small language model, and nothing else: no operating system to boot, no engine to install, no memory surprises.
+
+- **Robot and home assistants.** A robot or a smart speaker that hears a question, answers and speaks the reply, fully offline. The voice demo below is exactly that: speech recognition, a chat model and text to speech in one image.
+- **Voice-controlled appliances.** An oven, a washing machine or a thermostat that understands "start the delicate cycle at 40 degrees" without sending your voice to the cloud.
+- **Toys and companions.** A talking toy or a learning companion for kids: it works without Wi-Fi and with no account, and nothing leaves the device.
+- **Industrial panels and kiosks.** A machine on a factory floor that explains its own error codes, or an information kiosk. Either one boots into the model and has no Linux distribution to patch.
+- **Cars, boats and drones.** An assistant that answers right after power-on, with memory use known before it ships.
+- **Accessibility devices.** Reading aloud, voice commands or dictation on a small, cheap board that has to be reliable.
+- **Medical and regulated products.** Static memory, fixed loops and the same output byte for byte from every build make the code much easier to review and certify.
+- **Air-gapped systems.** No file parser, no network stack and no heap at runtime leave very little to attack.
+- **Many tiny virtual machines.** One small VM per agent or per user, each without a guest OS to boot.
+
+The common thread: when a device only has to run one model, a general-purpose OS and inference engine are overhead, and GGUFC removes them. (Today it all runs in QEMU. Real boards come next, see the end.)
+
 ## What comes out
 
 <figure>
@@ -88,14 +104,6 @@ Fast is more nuanced. Against llama.cpp, same model, same 4 threads, on my Mac:
 </figure>
 
 Time to first token is 136 ms against 258 ms, peak RAM is 119 MB against 293 MB, and code is 42 KB against 6.6 MB. Those follow from the design. Speed per token is about the same, and I'm not claiming more: decode is limited by memory bandwidth, and no compiler trick changes that.
-
-## Where this is useful
-
-A device that only has to answer questions shouldn't have to boot a general-purpose OS first:
-
-- **Appliances that boot into the model**: a kiosk, an industrial panel, an offline assistant on an Arm board. You ship one image to update, and there's no distribution to maintain.
-- **Small virtual machines**: one tiny VM per agent, with no guest OS to boot.
-- **Systems you have to audit**: no file parser, no network stack and no heap at runtime, and the same output byte for byte from every build.
 
 ## Try it
 
