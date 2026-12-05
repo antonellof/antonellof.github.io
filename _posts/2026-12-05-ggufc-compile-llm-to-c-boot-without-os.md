@@ -10,8 +10,8 @@ excerpt: "An inference engine works out the same things every time it starts: sh
 ---
 
 <figure>
-  <img src="{{ '/assets/images/posts/ggufc-qemu.gif' | absolute_url }}" alt="Terminal recording: Qwen2.5-0.5B compiled to C, built into an arm64 kernel image, booted in QEMU on 4 cores and answering a question on the serial console">
-  <figcaption>Qwen2.5-0.5B compiled to C and booted in QEMU as the kernel, on 4 cores. There's no Linux and no libc in the VM.</figcaption>
+  <img src="{{ '/assets/images/posts/ggufc-boot-haiku.gif' | absolute_url }}" alt="Terminal recording: a 382 MB arm64 kernel image made from Qwen2.5-0.5B boots in QEMU with no Linux, and asked for a haiku about booting without Linux it answers: Bootloader fails, No kernel to boot, Linux is lost.">
+  <figcaption>Qwen2.5-0.5B compiled to C and linked into a 382 MB arm64 kernel. QEMU boots it with no Linux and no libc, and it answers 70 ms after the question. It has opinions about Linux.</figcaption>
 </figure>
 
 Every time llama.cpp starts, it reads the model file, works out the tensor shapes, builds a compute graph, allocates buffers and picks kernels. That work comes out the same every time for a given model on a given machine, and it's done by a large program that has to handle any model.
