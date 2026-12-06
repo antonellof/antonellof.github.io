@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "A robot dog with three brains and one shared memory"
+title: "GGUFC: a robot dog with three brains, no Linux and one shared memory"
 date: 2026-12-06
 categories: [Projects]
 tags: [GGUF, LLM Inference, Robotics, MuJoCo, Bare Metal, arm64, QEMU, Speech Recognition, Text to Speech, Llama, Embedded, Multi-Agent]
