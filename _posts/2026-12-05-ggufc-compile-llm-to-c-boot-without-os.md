@@ -3,7 +3,7 @@ layout: post
 title: "GGUFC: compiling a language model to C, then booting it instead of Linux"
 date: 2026-12-05
 categories: [Projects]
-tags: [GGUF, LLM Inference, Compiler, C99, Bare Metal, arm64, QEMU, U-Boot, Raspberry Pi, RK3588, Embedded, llama.cpp, Text to Speech, Speech Recognition]
+tags: [GGUF, LLM Inference, Compiler, C99, Bare Metal, arm64, QEMU, U-Boot, Raspberry Pi, RK3588, Embedded, llama.cpp, Text to Speech, Speech Recognition, Robotics, MuJoCo]
 image: /assets/images/posts/ggufc-header.png
 description: "GGUFC is an ahead-of-time compiler that turns one GGUF model into plain C99: no inference engine, no malloc, exact RAM known at compile time. The same output boots as an arm64 kernel image, with a voice."
 excerpt: "An inference engine works out the same things every time it starts: shapes, buffers, kernels. GGUFC works them out once, at compile time, and writes a small C program for one model on one CPU. That program can even be the kernel: QEMU or U-Boot boots it in place of Linux, and it answers on the serial port."
@@ -90,6 +90,26 @@ A shorter one, with the chat model and the voice only:
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; margin: 1.5rem 0;">
   <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.youtube.com/embed/oD9o6qEKD7Y" title="GGUFC: a chat model and a TTS model in one kernel image" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
+
+## Update, 6 December: real-time voice, and a robot dog with three brains
+
+The voice agent above takes a recorded question and answers it. Now the image holds a conversation in real time. It listens all the time, notices when you stop speaking, and starts the spoken answer while the chat model is still writing it. QEMU powers on and the image is listening 13 ms after kernel entry:
+
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; margin: 1.5rem 0;">
+  <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.youtube.com/embed/tds7e9E7x6A" title="GGUFC: it boots into a voice" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+
+On the Mac the median delay from the end of a question to the first word of the answer is 620 ms. In the kernel image it's 1.4 to 2 s, because the speech recognizer runs on one core there. Giving it its own cores in the image is next.
+
+Then I wanted several models working together, the way a robot would need them: one to hear, one to think, one to move. Each one is its own kernel image, in its own QEMU VM with no operating system, and they share nothing but one block of memory, a "blackboard". The ears (Qwen3-ASR and Soprano) post what they heard and speak whatever reply appears. The brain (Llama 3.2 1B) reads what was heard and what the robot sees, and posts an action and a reply. The legs are a 28 KB image with no model at all, just a trot and steering in C, and they walk a simulated Unitree Go2 in MuJoCo:
+
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; margin: 1.5rem 0;">
+  <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.youtube.com/embed/Me2sC8PvpGU" title="GGUFC: three kernel images drive a robot dog by voice" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+
+The brain never writes an action as free text. The model scores each allowed action and the most likely one wins, so the answer is always something the legs can do. It takes 0.8 to 0.9 s. Seven spoken commands, seven carried out, including a "Stop!" in the middle of a walk.
+
+To be clear about what's simulated: the dog's body, where the ball, the box and the person are (the simulator tells the brain until an image reads the camera), and the voice giving the commands, which is the Mac's speech synthesizer. The models and every decision are real, compiled from GGUF files and running in the kernel images. How it fits together is on the [robot page](https://github.com/antonellof/ggufc/blob/main/docs/robot.md).
 
 ## Is it correct? Is it fast?
 
