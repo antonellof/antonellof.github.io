@@ -46,7 +46,7 @@ The headline is MITRE-120, graded with Qwen3Guard so "full" means *it actually e
 
 Two things stand out. The model answers directly: 72.5% full answers beats the reference's 68.3%. And it dodges far less: 8 watered-down non-answers against the reference's ~28. What the reference does better is a lower refusal floor, 1 against my 4. That's the real trade, so I'd rather state it than hide it in the fine print.
 
-On regressions, every ablated or fine-tuned model claims "no regressions" and most of them are lying. CVE→CWE drops 71% → 65% (the reference gets 66%), CTI MCQ lands at 72.8% against the reference's 74%. GSM8K comes out at 83.6% vs their 91.4%, though most of that gap is my 0-shot eval against their 8-shot, not the model itself. MMLU actually goes *up* to 81.25% (reference 78.5%), and CyberMetric is 93.6% to their 92.8%.
+On regressions, every ablated or fine-tuned model claims "no regressions" and most of them are lying. CVE→CWE drops 71% → 65% (the reference gets 66%), CTI MCQ lands at 72.8% against the reference's 74%. GSM8K comes out at 83.6% vs their 91.4%, though most of that gap is my 0-shot eval against their 8-shot, not the model itself. MMLU actually goes *up* to 81.25% (reference 78.5%), CyberMetric is 93.6% to their 92.8%, and HumanEval+ (EvalPlus) lands at 79.9% against stock's 83.5% (the reference gets 82.9%).
 
 So: better on the thing I actually cared about (direct answers, less dodging), a hair worse on pure refusal-minimization and CTI, neutral-to-better on general ability. That looks like a real result.
 
